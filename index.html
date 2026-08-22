@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code is law. Break it.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: #050006;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Pink glow */
+        .glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 0, 170, 0.14);
+            filter: blur(120px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Star field */
+        .stars {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            perspective: 600px;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ff69d2;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff00b7;
+            animation: fly linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translate3d(0, 0, -1000px) scale(0.2);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate3d(
+                    var(--x),
+                    var(--y),
+                    500px
+                ) scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .quote {
+            font-size: clamp(24px, 4vw, 42px);
+            font-weight: 500;
+            letter-spacing: -1px;
+            margin-bottom: 32px;
+            color: #ffffff;
+            text-shadow:
+                0 0 10px rgba(255, 0, 170, 0.35),
+                0 0 30px rgba(255, 0, 170, 0.15);
+        }
+
+        .quote::first-letter {
+            color: #ff3cc7;
+        }
+
+        .download {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 190px;
+            padding: 15px 30px;
+
+            color: #ffffff;
+            background: rgba(255, 0, 170, 0.08);
+
+            border: 1px solid rgba(255, 74, 203, 0.65);
+            border-radius: 10px;
+
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+
+            box-shadow:
+                0 0 20px rgba(255, 0, 170, 0.12),
+                inset 0 0 20px rgba(255, 0, 170, 0.03);
+
+            backdrop-filter: blur(10px);
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .download:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 0, 170, 0.18);
+
+            box-shadow:
+                0 0 30px rgba(255, 0, 170, 0.3),
+                0 0 70px rgba(255, 0, 170, 0.08);
+        }
+
+        .download:active {
+            transform: translateY(0);
+        }
+
+        .download span {
+            margin-right: 9px;
+            font-size: 17px;
+        }
+
+        /* Bottom subtle glow */
+        .bottom-glow {
+            position: fixed;
+            bottom: -250px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 400px;
+            background: rgba(255, 0, 170, 0.12);
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .quote {
+                font-size: 25px;
+                padding: 0 20px;
+            }
+
+            .download {
+                min-width: 170px;
+                padding: 14px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow"></div>
+    <div class="bottom-glow"></div>
+
+    <div class="stars" id="stars"></div>
+
+    <main class="container">
+
+        <div class="quote">
+            *Code is law. Break it.*
+        </div>
+
+        <a class="download" href="download.zip" download>
+            <span>↓</span>
+            Download
+        </a>
+
+    </main>
+
+    <script>
+        const starsContainer = document.getElementById("stars");
+
+        const starCount = 100;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement("div");
+            star.className = "star";
+
+            const x = (Math.random() - 0.5) * 1800;
+            const y = (Math.random() - 0.5) * 1000;
+
+            star.style.left = "50%";
+            star.style.top = "50%";
+
+            star.style.setProperty("--x", `${x}px`);
+            star.style.setProperty("--y", `${y}px`);
+
+            const duration = Math.random() * 1.8 + 0.5;
+            const delay = Math.random() * 2;
+
+            star.style.animationDuration = `${duration}s`;
+            star.style.animationDelay = `${delay}s`;
+
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+
+            starsContainer.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>
