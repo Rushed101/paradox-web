@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code is law. Break it.</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body {
             width: 100%;
             height: 100%;
@@ -22,7 +18,7 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
-        /* Center pink glow */
+        /* Pink glow */
         .glow {
             position: fixed;
             width: 600px;
@@ -33,6 +29,18 @@
             background: rgba(255, 0, 170, 0.14);
             filter: blur(120px);
             border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .bottom-glow {
+            position: fixed;
+            bottom: -250px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 400px;
+            background: rgba(255, 0, 170, 0.12);
+            filter: blur(100px);
             pointer-events: none;
             z-index: 1;
         }
@@ -57,31 +65,23 @@
             opacity: 0;
         }
         @keyframes fly {
-            0% {
-                transform: translate3d(0, 0, -1000px) scale(0.2);
-                opacity: 0;
-            }
-            15% {
-                opacity: 1;
-            }
-            100% {
-                transform: translate3d(var(--x), var(--y), 500px) scale(4);
-                opacity: 0;
-            }
+            0% { transform: translate3d(0, 0, -1000px) scale(0.2); opacity: 0; }
+            15% { opacity: 1; }
+            100% { transform: translate3d(var(--x), var(--y), 500px) scale(4); opacity: 0; }
         }
 
-        /* Main content (Quote + Download) */
+        /* Top content */
         .container {
             position: relative;
             z-index: 10;
-            min-height: 55vh;
+            min-height: 45vh;
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 40px 20px 20px;
+            padding: 40px 20px 10px;
         }
         .quote {
             font-size: clamp(24px, 4vw, 42px);
@@ -95,7 +95,6 @@
                 0 0 60px rgba(255, 0, 170, 0.15);
         }
         .download {
-            position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -109,65 +108,39 @@
             font-weight: 600;
             letter-spacing: 0.4px;
             text-decoration: none;
-            box-shadow:
-                0 0 20px rgba(255, 0, 170, 0.12),
-                inset 0 0 20px rgba(255, 0, 170, 0.03);
+            box-shadow: 0 0 20px rgba(255, 0, 170, 0.12), inset 0 0 20px rgba(255, 0, 170, 0.03);
             backdrop-filter: blur(10px);
             transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
         .download:hover {
             transform: translateY(-3px);
             background: rgba(255, 0, 170, 0.18);
-            box-shadow:
-                0 0 30px rgba(255, 0, 170, 0.3),
-                0 0 70px rgba(255, 0, 170, 0.08);
+            box-shadow: 0 0 30px rgba(255, 0, 170, 0.3), 0 0 70px rgba(255, 0, 170, 0.08);
         }
-        .download:active {
-            transform: translateY(0);
-        }
-        .download span {
-            margin-right: 9px;
-            font-size: 17px;
-        }
+        .download span { margin-right: 9px; font-size: 17px; }
 
-        /* Bottom glow */
-        .bottom-glow {
-            position: fixed;
-            bottom: -250px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            height: 400px;
-            background: rgba(255, 0, 170, 0.12);
-            filter: blur(100px);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* ===================== PARADOX GUI ===================== */
+        /* ===================== PARADOX GUI v3.7.0 ===================== */
         .gui-wrapper {
             position: relative;
             z-index: 20;
             width: 100%;
             display: flex;
             justify-content: center;
-            padding: 20px 15px 60px;
+            padding: 15px 10px 50px;
         }
 
         #paradox-gui {
-            width: 420px;
-            max-width: 95vw;
-            height: 600px;
+            width: 480px;
+            max-width: 96vw;
+            height: 680px;
             background: rgb(10, 10, 26);
             border: 2px solid rgb(0, 191, 255);
-            border-radius: 0;
             overflow: hidden;
             font-family: "Segoe UI", Arial, Helvetica, sans-serif;
             box-shadow: 0 0 40px rgba(0, 191, 255, 0.25);
             user-select: none;
         }
 
-        /* Title bar */
         .gui-title {
             height: 40px;
             background: rgb(0, 191, 255);
@@ -180,7 +153,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Tabs */
         .gui-tabs {
             display: flex;
             height: 30px;
@@ -191,10 +163,11 @@
             background: rgb(30, 30, 60);
             color: rgb(224, 255, 255);
             border: none;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
             transition: background 0.15s, color 0.15s;
+            padding: 0 2px;
         }
         .gui-tab.active {
             background: rgb(0, 191, 255);
@@ -204,62 +177,42 @@
             background: rgb(40, 40, 80);
         }
 
-        /* Content area */
         .gui-content {
-            height: calc(600px - 70px);
+            height: calc(680px - 70px);
             overflow-y: auto;
-            padding: 8px 5px 15px;
+            padding: 8px 6px 20px;
             scrollbar-width: thin;
             scrollbar-color: rgb(0, 191, 255) rgb(15, 15, 35);
         }
-        .gui-content::-webkit-scrollbar {
-            width: 6px;
-        }
-        .gui-content::-webkit-scrollbar-track {
-            background: rgb(15, 15, 35);
-        }
-        .gui-content::-webkit-scrollbar-thumb {
-            background: rgb(0, 191, 255);
-        }
+        .gui-content::-webkit-scrollbar { width: 8px; }
+        .gui-content::-webkit-scrollbar-track { background: rgb(15, 15, 35); }
+        .gui-content::-webkit-scrollbar-thumb { background: rgb(0, 191, 255); }
 
-        .gui-page {
-            display: none;
-        }
-        .gui-page.active {
-            display: block;
-        }
+        .gui-page { display: none; }
+        .gui-page.active { display: block; }
 
-        /* Section header */
-        .section {
-            background: rgb(18, 18, 42);
-            border: 1px solid rgb(0, 191, 255);
-            color: rgb(0, 191, 255);
-            font-weight: 700;
-            font-size: 15px;
-            padding: 7px 12px;
-            margin: 6px 5px;
-            text-align: left;
-        }
-
-        /* Toggle row */
-        .toggle-row {
+        /* Row styles */
+        .row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgb(15, 15, 35);
-            height: 38px;
-            margin: 6px 5px;
-            padding: 0 12px;
+            height: 32px;
+            margin: 4px 4px;
+            padding: 0 8px;
         }
-        .toggle-label {
+        .row-label {
             color: rgb(224, 255, 255);
             font-size: 15px;
+            flex: 1;
+            text-align: left;
         }
+
+        /* Toggle */
         .toggle-btn {
-            width: 55px;
+            width: 60px;
             height: 26px;
             border: none;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             border-radius: 0;
@@ -273,17 +226,17 @@
             color: rgb(224, 255, 255);
         }
 
-        /* Slider row */
+        /* Slider */
         .slider-row {
-            background: rgb(15, 15, 35);
-            margin: 6px 5px;
-            padding: 8px 12px 12px;
+            margin: 6px 4px;
+            padding: 4px 8px 10px;
         }
         .slider-label {
             color: rgb(224, 255, 255);
             font-size: 14px;
-            margin-bottom: 10px;
             display: block;
+            margin-bottom: 8px;
+            text-align: left;
         }
         .slider-track {
             width: 100%;
@@ -299,30 +252,65 @@
             pointer-events: none;
         }
 
-        /* Hint */
-        .gui-hint {
-            text-align: center;
-            color: rgba(0, 191, 255, 0.6);
-            font-size: 12px;
-            margin-top: 12px;
-            letter-spacing: 0.5px;
+        /* Dropdown & Keybind */
+        .dropdown-btn, .keybind-btn {
+            min-width: 110px;
+            height: 26px;
+            background: rgb(0, 191, 255);
+            color: rgb(10, 10, 26);
+            border: none;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0 10px;
         }
 
-        @media (max-width: 600px) {
-            .quote {
-                font-size: 25px;
-                padding: 0 20px;
-            }
-            .download {
-                min-width: 170px;
-                padding: 14px 24px;
-            }
-            #paradox-gui {
-                height: 560px;
-            }
-            .gui-content {
-                height: calc(560px - 70px);
-            }
+        /* Section headers */
+        .section-header {
+            color: rgb(0, 191, 255);
+            font-weight: 700;
+            font-size: 15px;
+            margin: 12px 4px 6px;
+            text-align: left;
+        }
+
+        /* Config buttons */
+        .config-btns {
+            display: flex;
+            gap: 12px;
+            margin: 16px 8px;
+        }
+        .config-btn {
+            flex: 1;
+            height: 32px;
+            background: rgb(0, 191, 255);
+            color: rgb(10, 10, 26);
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .config-btn:hover { filter: brightness(1.1); }
+
+        .game-status {
+            margin: 16px 8px 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .gui-hint {
+            text-align: center;
+            color: rgba(0, 191, 255, 0.55);
+            font-size: 12px;
+            margin: 8px 0 20px;
+            letter-spacing: 0.4px;
+        }
+
+        @media (max-width: 520px) {
+            #paradox-gui { height: 620px; }
+            .gui-content { height: calc(620px - 70px); }
+            .gui-tab { font-size: 10px; }
         }
     </style>
 </head>
@@ -332,181 +320,393 @@
     <div class="stars" id="stars"></div>
 
     <main class="container">
-        <div class="quote">
-            *Code is law. Break it.*
-        </div>
+        <div class="quote">*Code is law. Break it.*</div>
         <a class="download" href="download.zip" download>
-            <span>↓</span>
-            Download
+            <span>↓</span> Download
         </a>
     </main>
 
-    <!-- ===================== PARADOX GUI ===================== -->
+    <!-- ===================== PARADOX v3.7.0 GUI ===================== -->
     <div class="gui-wrapper">
         <div id="paradox-gui">
-            <div class="gui-title">PARADOX v3.6.9</div>
+            <div class="gui-title">PARADOX v3.7.0</div>
 
             <div class="gui-tabs">
                 <button class="gui-tab active" data-tab="Main">Main</button>
                 <button class="gui-tab" data-tab="Aimbot">Aimbot</button>
+                <button class="gui-tab" data-tab="SilentAim">SilentAim</button>
+                <button class="gui-tab" data-tab="Triggerbot">Triggerbot</button>
                 <button class="gui-tab" data-tab="Visuals">Visuals</button>
                 <button class="gui-tab" data-tab="Movement">Movement</button>
-                <button class="gui-tab" data-tab="World">World</button>
+                <button class="gui-tab" data-tab="DaHood">Da Hood</button>
                 <button class="gui-tab" data-tab="Configs">Configs</button>
             </div>
 
             <div class="gui-content">
-                <!-- MAIN -->
+
+                <!-- ========== MAIN ========== -->
                 <div class="gui-page active" id="page-Main">
-                    <div class="section"> GENERAL</div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Interface Enabled</span>
-                        <button class="toggle-btn on" data-flag="InterfaceEnabled">ON</button>
-                    </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Notifications</span>
-                        <button class="toggle-btn on" data-flag="Notifications">ON</button>
-                    </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Menu Animations</span>
-                        <button class="toggle-btn on" data-flag="MenuAnimations">ON</button>
-                    </div>
-
-                    <div class="section"> SETTINGS</div>
-                    <div class="slider-row">
-                        <span class="slider-label">UI Scale: <span id="val-UIScale">100</span></span>
-                        <div class="slider-track" data-flag="UIScale" data-min="50" data-max="150" data-value="100">
-                            <div class="slider-fill" style="width: 50%"></div>
-                        </div>
+                    <div class="row">
+                        <span class="row-label">Spinbot</span>
+                        <button class="toggle-btn off" data-flag="Spinbot">OFF</button>
                     </div>
                     <div class="slider-row">
-                        <span class="slider-label">UI Transparency: <span id="val-UITransparency">0</span></span>
-                        <div class="slider-track" data-flag="UITransparency" data-min="0" data-max="100" data-value="0">
-                            <div class="slider-fill" style="width: 0%"></div>
+                        <span class="slider-label">Spin Speed: <span id="val-SpinSpeed">360</span> deg/s</span>
+                        <div class="slider-track" data-flag="SpinSpeed" data-min="0" data-max="2000" data-value="360">
+                            <div class="slider-fill" style="width:18%"></div>
                         </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Speedhack</span>
+                        <button class="toggle-btn off" data-flag="Speedhack">OFF</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Speed Multiplier: <span id="val-SpeedMult">5</span>x</span>
+                        <div class="slider-track" data-flag="SpeedMult" data-min="1" data-max="100" data-value="5">
+                            <div class="slider-fill" style="width:4%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">ESP</span>
+                        <button class="toggle-btn on" data-flag="ESP">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Aimbot</span>
+                        <button class="toggle-btn off" data-flag="Aimbot">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Silent Aim</span>
+                        <button class="toggle-btn off" data-flag="SilentAim">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Triggerbot</span>
+                        <button class="toggle-btn off" data-flag="Triggerbot">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Team Check</span>
+                        <button class="toggle-btn on" data-flag="TeamCheck">ON</button>
                     </div>
                 </div>
 
-                <!-- AIMBOT -->
+                <!-- ========== AIMBOT ========== -->
                 <div class="gui-page" id="page-Aimbot">
-                    <div class="section"> AIM SETTINGS</div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Enable Setting</span>
-                        <button class="toggle-btn off" data-flag="AimbotSetting">OFF</button>
-                    </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Team Check</span>
-                        <button class="toggle-btn on" data-flag="AimbotTeamCheck">ON</button>
+                    <div class="row">
+                        <span class="row-label">Aimbot Enable</span>
+                        <button class="toggle-btn off" data-flag="Aimbot">OFF</button>
                     </div>
                     <div class="slider-row">
-                        <span class="slider-label">FOV: <span id="val-AimbotFOVSetting">150</span></span>
-                        <div class="slider-track" data-flag="AimbotFOVSetting" data-min="1" data-max="500" data-value="150">
-                            <div class="slider-fill" style="width: 30%"></div>
+                        <span class="slider-label">FOV Circle: <span id="val-AimbotFOV">150</span>px</span>
+                        <div class="slider-track" data-flag="AimbotFOV" data-min="0" data-max="500" data-value="150">
+                            <div class="slider-fill" style="width:30%"></div>
                         </div>
                     </div>
                     <div class="slider-row">
-                        <span class="slider-label">Smoothness: <span id="val-AimbotSmoothnessSetting">30</span></span>
-                        <div class="slider-track" data-flag="AimbotSmoothnessSetting" data-min="1" data-max="100" data-value="30">
-                            <div class="slider-fill" style="width: 29.3%"></div>
+                        <span class="slider-label">Smoothness: <span id="val-Smoothness">30</span>%</span>
+                        <div class="slider-track" data-flag="Smoothness" data-min="0" data-max="100" data-value="30">
+                            <div class="slider-fill" style="width:30%"></div>
                         </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Bone Target</span>
+                        <button class="dropdown-btn" data-flag="AimbotBone" data-options='["Head","Chest","Pelvis","Nearest"]'>Head</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Wallbang</span>
+                        <button class="toggle-btn off" data-flag="AimbotWallbang">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Lock On</span>
+                        <button class="toggle-btn on" data-flag="AimbotLock">ON</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Switch Delay: <span id="val-AimbotSwitchDelay">100</span>ms</span>
+                        <div class="slider-track" data-flag="AimbotSwitchDelay" data-min="0" data-max="1000" data-value="100">
+                            <div class="slider-fill" style="width:10%"></div>
+                        </div>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Hitbox Multiplier: <span id="val-AimbotHitboxMult">1</span>x</span>
+                        <div class="slider-track" data-flag="AimbotHitboxMult" data-min="1" data-max="5" data-value="1">
+                            <div class="slider-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Prediction</span>
+                        <button class="toggle-btn off" data-flag="AimbotPrediction">OFF</button>
                     </div>
                 </div>
 
-                <!-- VISUALS -->
+                <!-- ========== SILENT AIM ========== -->
+                <div class="gui-page" id="page-SilentAim">
+                    <div class="row">
+                        <span class="row-label">Silent Aim Enable</span>
+                        <button class="toggle-btn off" data-flag="SilentAim">OFF</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Silent FOV: <span id="val-SilentFOV">180</span>deg</span>
+                        <div class="slider-track" data-flag="SilentFOV" data-min="0" data-max="360" data-value="180">
+                            <div class="slider-fill" style="width:50%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Trace Line</span>
+                        <button class="toggle-btn on" data-flag="SilentTrace">ON</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Trace Thickness: <span id="val-SilentTraceThick">2</span>px</span>
+                        <div class="slider-track" data-flag="SilentTraceThick" data-min="1" data-max="5" data-value="2">
+                            <div class="slider-fill" style="width:25%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Show Hit Chance</span>
+                        <button class="toggle-btn on" data-flag="SilentHitChance">ON</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Backtrack: <span id="val-SilentBacktrack">50</span>ms</span>
+                        <div class="slider-track" data-flag="SilentBacktrack" data-min="0" data-max="200" data-value="50">
+                            <div class="slider-fill" style="width:25%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Legit Spread</span>
+                        <button class="toggle-btn off" data-flag="SilentLegitSpread">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Silent Wallbang</span>
+                        <button class="toggle-btn off" data-flag="SilentWallbang">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Silent Aim Key</span>
+                        <button class="keybind-btn" data-flag="SilentKey">LeftAlt</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Silent Bone</span>
+                        <button class="dropdown-btn" data-flag="SilentBone" data-options='["Head","Chest","Pelvis"]'>Head</button>
+                    </div>
+                </div>
+
+                <!-- ========== TRIGGERBOT ========== -->
+                <div class="gui-page" id="page-Triggerbot">
+                    <div class="row">
+                        <span class="row-label">Triggerbot Enable</span>
+                        <button class="toggle-btn off" data-flag="Triggerbot">OFF</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Trigger Delay: <span id="val-TriggerDelay">50</span>ms</span>
+                        <div class="slider-track" data-flag="TriggerDelay" data-min="0" data-max="500" data-value="50">
+                            <div class="slider-fill" style="width:10%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Trigger Hitbox</span>
+                        <button class="dropdown-btn" data-flag="TriggerHitbox" data-options='["Head","Chest","Any"]'>Head</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Trigger Key</span>
+                        <button class="keybind-btn" data-flag="TriggerKey">MouseButton4</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Burst Mode: <span id="val-TriggerBurst">1</span> shots</span>
+                        <div class="slider-track" data-flag="TriggerBurst" data-min="1" data-max="5" data-value="1">
+                            <div class="slider-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Scoped Only</span>
+                        <button class="toggle-btn off" data-flag="TriggerScoped">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Trigger Team Check</span>
+                        <button class="toggle-btn on" data-flag="TriggerTeamCheck">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Trigger on Friendly</span>
+                        <button class="toggle-btn off" data-flag="TriggerFriendly">OFF</button>
+                    </div>
+                </div>
+
+                <!-- ========== VISUALS ========== -->
                 <div class="gui-page" id="page-Visuals">
-                    <div class="section"> VISUAL SETTINGS</div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Visual Overlay</span>
-                        <button class="toggle-btn off" data-flag="VisualOverlay">OFF</button>
+                    <div class="row">
+                        <span class="row-label">ESP Enable</span>
+                        <button class="toggle-btn on" data-flag="ESP">ON</button>
                     </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Show Names</span>
-                        <button class="toggle-btn on" data-flag="ShowNames">ON</button>
-                    </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Show Distance</span>
-                        <button class="toggle-btn on" data-flag="ShowDistance">ON</button>
-                    </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Show Health</span>
-                        <button class="toggle-btn on" data-flag="ShowHealth">ON</button>
-                    </div>
-                </div>
-
-                <!-- MOVEMENT -->
-                <div class="gui-page" id="page-Movement">
-                    <div class="section"> MOVEMENT SETTINGS</div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Movement Option</span>
-                        <button class="toggle-btn off" data-flag="MovementOption">OFF</button>
+                    <div class="row">
+                        <span class="row-label">Box Style</span>
+                        <button class="dropdown-btn" data-flag="ESPBoxStyle" data-options='["2D","3D","Corner"]'>2D</button>
                     </div>
                     <div class="slider-row">
-                        <span class="slider-label">Movement Value: <span id="val-MovementValue">16</span></span>
-                        <div class="slider-track" data-flag="MovementValue" data-min="1" data-max="100" data-value="16">
-                            <div class="slider-fill" style="width: 15.2%"></div>
+                        <span class="slider-label">ESP Max Distance: <span id="val-ESPmaxDist">500</span> studs</span>
+                        <div class="slider-track" data-flag="ESPmaxDist" data-min="50" data-max="2000" data-value="500">
+                            <div class="slider-fill" style="width:23%"></div>
                         </div>
                     </div>
+                    <div class="row">
+                        <span class="row-label">Skeleton</span>
+                        <button class="toggle-btn on" data-flag="ESPSkeleton">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Health Bar</span>
+                        <button class="toggle-btn on" data-flag="ESPHealth">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Distance Text</span>
+                        <button class="toggle-btn on" data-flag="ESPDistance">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Player Name</span>
+                        <button class="toggle-btn on" data-flag="ESPName">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Weapon Text</span>
+                        <button class="toggle-btn on" data-flag="ESPWeapon">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Visibility Check</span>
+                        <button class="toggle-btn off" data-flag="ESPVisible">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Team Check Visual</span>
+                        <button class="toggle-btn on" data-flag="ESPTeamCheck">ON</button>
+                    </div>
                 </div>
 
-                <!-- WORLD -->
-                <div class="gui-page" id="page-World">
-                    <div class="section"> WORLD SETTINGS</div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">World Option</span>
-                        <button class="toggle-btn off" data-flag="WorldOption">OFF</button>
+                <!-- ========== MOVEMENT ========== -->
+                <div class="gui-page" id="page-Movement">
+                    <div class="row">
+                        <span class="row-label">Speedhack</span>
+                        <button class="toggle-btn off" data-flag="Speedhack">OFF</button>
                     </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Environment Effects</span>
-                        <button class="toggle-btn on" data-flag="EnvironmentEffects">ON</button>
+                    <div class="slider-row">
+                        <span class="slider-label">Speed Multiplier: <span id="val-SpeedMult2">5</span>x</span>
+                        <div class="slider-track" data-flag="SpeedMult" data-min="1" data-max="100" data-value="5">
+                            <div class="slider-fill" style="width:4%"></div>
+                        </div>
                     </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Performance Mode</span>
-                        <button class="toggle-btn off" data-flag="PerformanceMode">OFF</button>
+                    <div class="row">
+                        <span class="row-label">Fly Mode</span>
+                        <button class="toggle-btn off" data-flag="FlyMode">OFF</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Fly Speed: <span id="val-FlySpeed">10</span> studs/s</span>
+                        <div class="slider-track" data-flag="FlySpeed" data-min="1" data-max="50" data-value="10">
+                            <div class="slider-fill" style="width:18%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">No Clip</span>
+                        <button class="toggle-btn off" data-flag="NoClip">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Anti-Stuck</span>
+                        <button class="toggle-btn on" data-flag="AntiStuck">ON</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Strafe Boost</span>
+                        <button class="toggle-btn off" data-flag="StrafeBoost">OFF</button>
                     </div>
                 </div>
 
-                <!-- CONFIGS -->
+                <!-- ========== DA HOOD ========== -->
+                <div class="gui-page" id="page-DaHood">
+                    <div class="section-header">=== SNIPER DB OVERRIDE ===</div>
+                    <div class="row">
+                        <span class="row-label">Sniper DB Enable</span>
+                        <button class="toggle-btn off" data-flag="SniperDB">OFF</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Range Multiplier: <span id="val-SniperRange">3</span>x</span>
+                        <div class="slider-track" data-flag="SniperRange" data-min="1" data-max="10" data-value="3">
+                            <div class="slider-fill" style="width:22%"></div>
+                        </div>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Pellet Count: <span id="val-SniperPellets">12</span></span>
+                        <div class="slider-track" data-flag="SniperPellets" data-min="8" data-max="30" data-value="12">
+                            <div class="slider-fill" style="width:18%"></div>
+                        </div>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Spread Reduction: <span id="val-SniperSpread">50</span>%</span>
+                        <div class="slider-track" data-flag="SniperSpread" data-min="0" data-max="100" data-value="50">
+                            <div class="slider-fill" style="width:50%"></div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">=== DA HOOD SPECIALS ===</div>
+                    <div class="row">
+                        <span class="row-label">Auto-Parry</span>
+                        <button class="toggle-btn off" data-flag="AutoParry">OFF</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Parry Reaction Speed: <span id="val-ParrySpeed">50</span>ms</span>
+                        <div class="slider-track" data-flag="ParrySpeed" data-min="0" data-max="100" data-value="50">
+                            <div class="slider-fill" style="width:50%"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Silent Footsteps</span>
+                        <button class="toggle-btn off" data-flag="SilentFootsteps">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Auto-Jump</span>
+                        <button class="toggle-btn off" data-flag="AutoJump">OFF</button>
+                    </div>
+                    <div class="row">
+                        <span class="row-label">Instant Reload</span>
+                        <button class="toggle-btn off" data-flag="InstantReload">OFF</button>
+                    </div>
+
+                    <div class="game-status" style="color:#00ff00;">
+                        Current Game: DA HOOD / ZEE HOOD (FULL SUPPORT)
+                    </div>
+                </div>
+
+                <!-- ========== CONFIGS ========== -->
                 <div class="gui-page" id="page-Configs">
-                    <div class="section"> CONFIGURATION</div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Auto Load Config</span>
-                        <button class="toggle-btn off" data-flag="AutoLoadConfig">OFF</button>
+                    <div class="section-header">=== CONFIGURATION ===</div>
+                    <div class="row">
+                        <span class="row-label">Auto-Save</span>
+                        <button class="toggle-btn off" data-flag="AutoSave">OFF</button>
                     </div>
-                    <div class="toggle-row">
-                        <span class="toggle-label">Save Settings</span>
-                        <button class="toggle-btn off" data-flag="SaveSettings">OFF</button>
+                    <div class="row">
+                        <span class="row-label">Load on Spawn</span>
+                        <button class="toggle-btn on" data-flag="LoadOnSpawn">ON</button>
+                    </div>
+                    <div class="config-btns">
+                        <button class="config-btn" id="saveConfig">Save Config</button>
+                        <button class="config-btn" id="loadConfig">Load Config</button>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
 
-    <div class="gui-hint">Right Shift = Toggle GUI (wie im Script)</div>
+    <div class="gui-hint">Right Shift = Toggle GUI</div>
 
     <script>
         // Stars
         const starsContainer = document.getElementById("stars");
-        const starCount = 100;
-        for (let i = 0; i < starCount; i++) {
+        for (let i = 0; i < 100; i++) {
             const star = document.createElement("div");
             star.className = "star";
             const x = (Math.random() - 0.5) * 1800;
             const y = (Math.random() - 0.5) * 1000;
             star.style.left = "50%";
             star.style.top = "50%";
-            star.style.setProperty("--x", `${x}px`);
-            star.style.setProperty("--y", `${y}px`);
-            const duration = Math.random() * 1.8 + 0.5;
-            const delay = Math.random() * 2;
-            star.style.animationDuration = `${duration}s`;
-            star.style.animationDelay = `${delay}s`;
+            star.style.setProperty("--x", x + "px");
+            star.style.setProperty("--y", y + "px");
+            star.style.animationDuration = (Math.random() * 1.8 + 0.5) + "s";
+            star.style.animationDelay = (Math.random() * 2) + "s";
             const size = Math.random() * 2 + 1;
-            star.style.width = `${size}px`;
-            star.style.height = `${size}px`;
+            star.style.width = size + "px";
+            star.style.height = size + "px";
             starsContainer.appendChild(star);
         }
 
-        // ===== Paradox GUI Logic =====
+        // Flags store
         const flags = {};
 
         // Tabs
@@ -523,21 +723,13 @@
         document.querySelectorAll(".toggle-btn").forEach(btn => {
             const flag = btn.dataset.flag;
             flags[flag] = btn.classList.contains("on");
-
             btn.addEventListener("click", () => {
                 const isOn = btn.classList.contains("on");
-                if (isOn) {
-                    btn.classList.remove("on");
-                    btn.classList.add("off");
-                    btn.textContent = "OFF";
-                    flags[flag] = false;
-                } else {
-                    btn.classList.remove("off");
-                    btn.classList.add("on");
-                    btn.textContent = "ON";
-                    flags[flag] = true;
-                }
-                console.log("Flag updated:", flag, "=", flags[flag]);
+                btn.classList.toggle("on", !isOn);
+                btn.classList.toggle("off", isOn);
+                btn.textContent = isOn ? "OFF" : "ON";
+                flags[flag] = !isOn;
+                console.log(flag, "=", flags[flag]);
             });
         });
 
@@ -548,45 +740,95 @@
             const max = parseFloat(track.dataset.max);
             let value = parseFloat(track.dataset.value);
             flags[flag] = value;
-
             const fill = track.querySelector(".slider-fill");
-            const labelSpan = document.getElementById("val-" + flag);
+            const labelId = "val-" + flag;
+            // also support second instance of SpeedMult
+            const labelSpan = document.getElementById(labelId) || document.getElementById(labelId + "2");
 
-            function update(x) {
+            function update(clientX) {
                 const rect = track.getBoundingClientRect();
-                let percent = (x - rect.left) / rect.width;
+                let percent = (clientX - rect.left) / rect.width;
                 percent = Math.max(0, Math.min(1, percent));
                 value = Math.floor(min + (max - min) * percent);
                 flags[flag] = value;
                 fill.style.width = (percent * 100) + "%";
                 if (labelSpan) labelSpan.textContent = value;
+                // sync both SpeedMult labels if present
+                if (flag === "SpeedMult") {
+                    const a = document.getElementById("val-SpeedMult");
+                    const b = document.getElementById("val-SpeedMult2");
+                    if (a) a.textContent = value;
+                    if (b) b.textContent = value;
+                }
             }
 
             track.addEventListener("mousedown", e => {
                 update(e.clientX);
-                const onMove = e2 => update(e2.clientX);
-                const onUp = () => {
-                    document.removeEventListener("mousemove", onMove);
-                    document.removeEventListener("mouseup", onUp);
+                const move = e2 => update(e2.clientX);
+                const up = () => {
+                    document.removeEventListener("mousemove", move);
+                    document.removeEventListener("mouseup", up);
                 };
-                document.addEventListener("mousemove", onMove);
-                document.addEventListener("mouseup", onUp);
+                document.addEventListener("mousemove", move);
+                document.addEventListener("mouseup", up);
             });
 
-            // Touch support
             track.addEventListener("touchstart", e => {
                 update(e.touches[0].clientX);
-                const onMove = e2 => update(e2.touches[0].clientX);
-                const onUp = () => {
-                    document.removeEventListener("touchmove", onMove);
-                    document.removeEventListener("touchend", onUp);
+                const move = e2 => update(e2.touches[0].clientX);
+                const up = () => {
+                    document.removeEventListener("touchmove", move);
+                    document.removeEventListener("touchend", up);
                 };
-                document.addEventListener("touchmove", onMove);
-                document.addEventListener("touchend", onUp);
+                document.addEventListener("touchmove", move);
+                document.addEventListener("touchend", up);
             }, { passive: true });
         });
 
-        // Right Shift toggle (wie im Script)
+        // Dropdowns (cycle)
+        document.querySelectorAll(".dropdown-btn").forEach(btn => {
+            const options = JSON.parse(btn.dataset.options);
+            let idx = options.indexOf(btn.textContent);
+            if (idx < 0) idx = 0;
+            flags[btn.dataset.flag] = options[idx];
+            btn.addEventListener("click", () => {
+                idx = (idx + 1) % options.length;
+                btn.textContent = options[idx];
+                flags[btn.dataset.flag] = options[idx];
+                console.log(btn.dataset.flag, "=", options[idx]);
+            });
+        });
+
+        // Keybinds (simple cycle for demo)
+        const keyOptions = {
+            SilentKey: ["LeftAlt", "RightAlt", "LeftControl", "E", "Q", "C"],
+            TriggerKey: ["MouseButton4", "MouseButton5", "E", "Q", "F", "LeftAlt"]
+        };
+        document.querySelectorAll(".keybind-btn").forEach(btn => {
+            const flag = btn.dataset.flag;
+            const opts = keyOptions[flag] || ["None"];
+            let idx = opts.indexOf(btn.textContent);
+            if (idx < 0) idx = 0;
+            flags[flag] = opts[idx];
+            btn.addEventListener("click", () => {
+                idx = (idx + 1) % opts.length;
+                btn.textContent = opts[idx];
+                flags[flag] = opts[idx];
+                console.log(flag, "=", opts[idx]);
+            });
+        });
+
+        // Save / Load mock
+        document.getElementById("saveConfig").addEventListener("click", () => {
+            console.log("PARADOX: Config saved (mock)", flags);
+            alert("Config saved (mock)");
+        });
+        document.getElementById("loadConfig").addEventListener("click", () => {
+            console.log("PARADOX: Config loaded (mock)");
+            alert("Config loaded (mock)");
+        });
+
+        // Right Shift toggle
         document.addEventListener("keydown", e => {
             if (e.code === "ShiftRight") {
                 const gui = document.getElementById("paradox-gui");
@@ -594,7 +836,7 @@
             }
         });
 
-        console.log("PARADOX GUI LOADED - GUI ONLY");
+        console.log("PARADOX v3.7.0 LOADED – EXPANDED GUI ACTIVE – RIGHT SHIFT TOGGLE READY");
     </script>
 </body>
 </html>
