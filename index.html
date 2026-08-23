@@ -3,23 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Code is law. Break it.</title>
-
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
-        html,
-        body {
+        html, body {
             width: 100%;
             height: 100%;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
-
         body {
             background: #050006;
             color: white;
@@ -38,6 +34,7 @@
             filter: blur(120px);
             border-radius: 50%;
             pointer-events: none;
+            z-index: 1;
         }
 
         /* Stars */
@@ -47,8 +44,8 @@
             overflow: hidden;
             pointer-events: none;
             perspective: 600px;
+            z-index: 1;
         }
-
         .star {
             position: absolute;
             width: 2px;
@@ -59,107 +56,75 @@
             animation: fly linear infinite;
             opacity: 0;
         }
-
         @keyframes fly {
             0% {
                 transform: translate3d(0, 0, -1000px) scale(0.2);
                 opacity: 0;
             }
-
             15% {
                 opacity: 1;
             }
-
             100% {
-                transform: translate3d(
-                    var(--x),
-                    var(--y),
-                    500px
-                ) scale(4);
+                transform: translate3d(var(--x), var(--y), 500px) scale(4);
                 opacity: 0;
             }
         }
 
-        /* Main content */
+        /* Main content (Quote + Download) */
         .container {
             position: relative;
             z-index: 10;
-            height: 100vh;
+            min-height: 55vh;
             width: 100%;
-
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-
             text-align: center;
+            padding: 40px 20px 20px;
         }
-
-        /* Quote */
         .quote {
             font-size: clamp(24px, 4vw, 42px);
             font-weight: 500;
             letter-spacing: -1px;
             margin-bottom: 32px;
-
             color: #ff1493;
-
             text-shadow:
                 0 0 10px rgba(255, 20, 147, 0.55),
                 0 0 30px rgba(255, 0, 170, 0.35),
                 0 0 60px rgba(255, 0, 170, 0.15);
         }
-
-        /* Download button */
         .download {
             position: relative;
-
             display: inline-flex;
             align-items: center;
             justify-content: center;
-
             min-width: 190px;
             padding: 15px 30px;
-
             color: #ffffff;
-
             background: rgba(255, 0, 170, 0.08);
-
             border: 1px solid rgba(255, 74, 203, 0.65);
             border-radius: 10px;
-
             font-size: 15px;
             font-weight: 600;
             letter-spacing: 0.4px;
-
             text-decoration: none;
-
             box-shadow:
                 0 0 20px rgba(255, 0, 170, 0.12),
                 inset 0 0 20px rgba(255, 0, 170, 0.03);
-
             backdrop-filter: blur(10px);
-
-            transition:
-                transform 0.2s ease,
-                background 0.2s ease,
-                box-shadow 0.2s ease;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
-
         .download:hover {
             transform: translateY(-3px);
-
             background: rgba(255, 0, 170, 0.18);
-
             box-shadow:
                 0 0 30px rgba(255, 0, 170, 0.3),
                 0 0 70px rgba(255, 0, 170, 0.08);
         }
-
         .download:active {
             transform: translateY(0);
         }
-
         .download span {
             margin-right: 9px;
             font-size: 17px;
@@ -168,93 +133,468 @@
         /* Bottom glow */
         .bottom-glow {
             position: fixed;
-
             bottom: -250px;
             left: 50%;
-
             transform: translateX(-50%);
-
             width: 800px;
             height: 400px;
-
             background: rgba(255, 0, 170, 0.12);
-
             filter: blur(100px);
+            pointer-events: none;
+            z-index: 1;
+        }
 
+        /* ===================== PARADOX GUI ===================== */
+        .gui-wrapper {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px 15px 60px;
+        }
+
+        #paradox-gui {
+            width: 420px;
+            max-width: 95vw;
+            height: 600px;
+            background: rgb(10, 10, 26);
+            border: 2px solid rgb(0, 191, 255);
+            border-radius: 0;
+            overflow: hidden;
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            box-shadow: 0 0 40px rgba(0, 191, 255, 0.25);
+            user-select: none;
+        }
+
+        /* Title bar */
+        .gui-title {
+            height: 40px;
+            background: rgb(0, 191, 255);
+            color: rgb(224, 255, 255);
+            font-weight: 700;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tabs */
+        .gui-tabs {
+            display: flex;
+            height: 30px;
+            background: rgb(10, 10, 26);
+        }
+        .gui-tab {
+            flex: 1;
+            background: rgb(30, 30, 60);
+            color: rgb(224, 255, 255);
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+        .gui-tab.active {
+            background: rgb(0, 191, 255);
+            color: rgb(10, 10, 26);
+        }
+        .gui-tab:hover:not(.active) {
+            background: rgb(40, 40, 80);
+        }
+
+        /* Content area */
+        .gui-content {
+            height: calc(600px - 70px);
+            overflow-y: auto;
+            padding: 8px 5px 15px;
+            scrollbar-width: thin;
+            scrollbar-color: rgb(0, 191, 255) rgb(15, 15, 35);
+        }
+        .gui-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .gui-content::-webkit-scrollbar-track {
+            background: rgb(15, 15, 35);
+        }
+        .gui-content::-webkit-scrollbar-thumb {
+            background: rgb(0, 191, 255);
+        }
+
+        .gui-page {
+            display: none;
+        }
+        .gui-page.active {
+            display: block;
+        }
+
+        /* Section header */
+        .section {
+            background: rgb(18, 18, 42);
+            border: 1px solid rgb(0, 191, 255);
+            color: rgb(0, 191, 255);
+            font-weight: 700;
+            font-size: 15px;
+            padding: 7px 12px;
+            margin: 6px 5px;
+            text-align: left;
+        }
+
+        /* Toggle row */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgb(15, 15, 35);
+            height: 38px;
+            margin: 6px 5px;
+            padding: 0 12px;
+        }
+        .toggle-label {
+            color: rgb(224, 255, 255);
+            font-size: 15px;
+        }
+        .toggle-btn {
+            width: 55px;
+            height: 26px;
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 0;
+        }
+        .toggle-btn.on {
+            background: rgb(0, 191, 255);
+            color: rgb(10, 10, 26);
+        }
+        .toggle-btn.off {
+            background: rgb(30, 30, 60);
+            color: rgb(224, 255, 255);
+        }
+
+        /* Slider row */
+        .slider-row {
+            background: rgb(15, 15, 35);
+            margin: 6px 5px;
+            padding: 8px 12px 12px;
+        }
+        .slider-label {
+            color: rgb(224, 255, 255);
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .slider-track {
+            width: 100%;
+            height: 8px;
+            background: rgb(30, 30, 60);
+            position: relative;
+            cursor: pointer;
+        }
+        .slider-fill {
+            height: 100%;
+            background: rgb(0, 191, 255);
+            width: 0%;
             pointer-events: none;
         }
 
-        /* Mobile */
-        @media (max-width: 600px) {
+        /* Hint */
+        .gui-hint {
+            text-align: center;
+            color: rgba(0, 191, 255, 0.6);
+            font-size: 12px;
+            margin-top: 12px;
+            letter-spacing: 0.5px;
+        }
 
+        @media (max-width: 600px) {
             .quote {
                 font-size: 25px;
                 padding: 0 20px;
             }
-
             .download {
                 min-width: 170px;
                 padding: 14px 24px;
             }
+            #paradox-gui {
+                height: 560px;
+            }
+            .gui-content {
+                height: calc(560px - 70px);
+            }
         }
     </style>
 </head>
-
 <body>
-
     <div class="glow"></div>
-
     <div class="bottom-glow"></div>
-
     <div class="stars" id="stars"></div>
 
     <main class="container">
-
         <div class="quote">
             *Code is law. Break it.*
         </div>
-
         <a class="download" href="download.zip" download>
             <span>↓</span>
             Download
         </a>
-
     </main>
 
+    <!-- ===================== PARADOX GUI ===================== -->
+    <div class="gui-wrapper">
+        <div id="paradox-gui">
+            <div class="gui-title">PARADOX v3.6.9</div>
+
+            <div class="gui-tabs">
+                <button class="gui-tab active" data-tab="Main">Main</button>
+                <button class="gui-tab" data-tab="Aimbot">Aimbot</button>
+                <button class="gui-tab" data-tab="Visuals">Visuals</button>
+                <button class="gui-tab" data-tab="Movement">Movement</button>
+                <button class="gui-tab" data-tab="World">World</button>
+                <button class="gui-tab" data-tab="Configs">Configs</button>
+            </div>
+
+            <div class="gui-content">
+                <!-- MAIN -->
+                <div class="gui-page active" id="page-Main">
+                    <div class="section"> GENERAL</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Interface Enabled</span>
+                        <button class="toggle-btn on" data-flag="InterfaceEnabled">ON</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Notifications</span>
+                        <button class="toggle-btn on" data-flag="Notifications">ON</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Menu Animations</span>
+                        <button class="toggle-btn on" data-flag="MenuAnimations">ON</button>
+                    </div>
+
+                    <div class="section"> SETTINGS</div>
+                    <div class="slider-row">
+                        <span class="slider-label">UI Scale: <span id="val-UIScale">100</span></span>
+                        <div class="slider-track" data-flag="UIScale" data-min="50" data-max="150" data-value="100">
+                            <div class="slider-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">UI Transparency: <span id="val-UITransparency">0</span></span>
+                        <div class="slider-track" data-flag="UITransparency" data-min="0" data-max="100" data-value="0">
+                            <div class="slider-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AIMBOT -->
+                <div class="gui-page" id="page-Aimbot">
+                    <div class="section"> AIM SETTINGS</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Enable Setting</span>
+                        <button class="toggle-btn off" data-flag="AimbotSetting">OFF</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Team Check</span>
+                        <button class="toggle-btn on" data-flag="AimbotTeamCheck">ON</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">FOV: <span id="val-AimbotFOVSetting">150</span></span>
+                        <div class="slider-track" data-flag="AimbotFOVSetting" data-min="1" data-max="500" data-value="150">
+                            <div class="slider-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Smoothness: <span id="val-AimbotSmoothnessSetting">30</span></span>
+                        <div class="slider-track" data-flag="AimbotSmoothnessSetting" data-min="1" data-max="100" data-value="30">
+                            <div class="slider-fill" style="width: 29.3%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISUALS -->
+                <div class="gui-page" id="page-Visuals">
+                    <div class="section"> VISUAL SETTINGS</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Visual Overlay</span>
+                        <button class="toggle-btn off" data-flag="VisualOverlay">OFF</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Show Names</span>
+                        <button class="toggle-btn on" data-flag="ShowNames">ON</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Show Distance</span>
+                        <button class="toggle-btn on" data-flag="ShowDistance">ON</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Show Health</span>
+                        <button class="toggle-btn on" data-flag="ShowHealth">ON</button>
+                    </div>
+                </div>
+
+                <!-- MOVEMENT -->
+                <div class="gui-page" id="page-Movement">
+                    <div class="section"> MOVEMENT SETTINGS</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Movement Option</span>
+                        <button class="toggle-btn off" data-flag="MovementOption">OFF</button>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label">Movement Value: <span id="val-MovementValue">16</span></span>
+                        <div class="slider-track" data-flag="MovementValue" data-min="1" data-max="100" data-value="16">
+                            <div class="slider-fill" style="width: 15.2%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WORLD -->
+                <div class="gui-page" id="page-World">
+                    <div class="section"> WORLD SETTINGS</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">World Option</span>
+                        <button class="toggle-btn off" data-flag="WorldOption">OFF</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Environment Effects</span>
+                        <button class="toggle-btn on" data-flag="EnvironmentEffects">ON</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Performance Mode</span>
+                        <button class="toggle-btn off" data-flag="PerformanceMode">OFF</button>
+                    </div>
+                </div>
+
+                <!-- CONFIGS -->
+                <div class="gui-page" id="page-Configs">
+                    <div class="section"> CONFIGURATION</div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Auto Load Config</span>
+                        <button class="toggle-btn off" data-flag="AutoLoadConfig">OFF</button>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label">Save Settings</span>
+                        <button class="toggle-btn off" data-flag="SaveSettings">OFF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gui-hint">Right Shift = Toggle GUI (wie im Script)</div>
+
     <script>
+        // Stars
         const starsContainer = document.getElementById("stars");
-
         const starCount = 100;
-
         for (let i = 0; i < starCount; i++) {
-
             const star = document.createElement("div");
-
             star.className = "star";
-
             const x = (Math.random() - 0.5) * 1800;
             const y = (Math.random() - 0.5) * 1000;
-
             star.style.left = "50%";
             star.style.top = "50%";
-
             star.style.setProperty("--x", `${x}px`);
             star.style.setProperty("--y", `${y}px`);
-
             const duration = Math.random() * 1.8 + 0.5;
             const delay = Math.random() * 2;
-
             star.style.animationDuration = `${duration}s`;
             star.style.animationDelay = `${delay}s`;
-
             const size = Math.random() * 2 + 1;
-
             star.style.width = `${size}px`;
             star.style.height = `${size}px`;
-
             starsContainer.appendChild(star);
         }
-    </script>
 
+        // ===== Paradox GUI Logic =====
+        const flags = {};
+
+        // Tabs
+        document.querySelectorAll(".gui-tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".gui-tab").forEach(t => t.classList.remove("active"));
+                document.querySelectorAll(".gui-page").forEach(p => p.classList.remove("active"));
+                tab.classList.add("active");
+                document.getElementById("page-" + tab.dataset.tab).classList.add("active");
+            });
+        });
+
+        // Toggles
+        document.querySelectorAll(".toggle-btn").forEach(btn => {
+            const flag = btn.dataset.flag;
+            flags[flag] = btn.classList.contains("on");
+
+            btn.addEventListener("click", () => {
+                const isOn = btn.classList.contains("on");
+                if (isOn) {
+                    btn.classList.remove("on");
+                    btn.classList.add("off");
+                    btn.textContent = "OFF";
+                    flags[flag] = false;
+                } else {
+                    btn.classList.remove("off");
+                    btn.classList.add("on");
+                    btn.textContent = "ON";
+                    flags[flag] = true;
+                }
+                console.log("Flag updated:", flag, "=", flags[flag]);
+            });
+        });
+
+        // Sliders
+        document.querySelectorAll(".slider-track").forEach(track => {
+            const flag = track.dataset.flag;
+            const min = parseFloat(track.dataset.min);
+            const max = parseFloat(track.dataset.max);
+            let value = parseFloat(track.dataset.value);
+            flags[flag] = value;
+
+            const fill = track.querySelector(".slider-fill");
+            const labelSpan = document.getElementById("val-" + flag);
+
+            function update(x) {
+                const rect = track.getBoundingClientRect();
+                let percent = (x - rect.left) / rect.width;
+                percent = Math.max(0, Math.min(1, percent));
+                value = Math.floor(min + (max - min) * percent);
+                flags[flag] = value;
+                fill.style.width = (percent * 100) + "%";
+                if (labelSpan) labelSpan.textContent = value;
+            }
+
+            track.addEventListener("mousedown", e => {
+                update(e.clientX);
+                const onMove = e2 => update(e2.clientX);
+                const onUp = () => {
+                    document.removeEventListener("mousemove", onMove);
+                    document.removeEventListener("mouseup", onUp);
+                };
+                document.addEventListener("mousemove", onMove);
+                document.addEventListener("mouseup", onUp);
+            });
+
+            // Touch support
+            track.addEventListener("touchstart", e => {
+                update(e.touches[0].clientX);
+                const onMove = e2 => update(e2.touches[0].clientX);
+                const onUp = () => {
+                    document.removeEventListener("touchmove", onMove);
+                    document.removeEventListener("touchend", onUp);
+                };
+                document.addEventListener("touchmove", onMove);
+                document.addEventListener("touchend", onUp);
+            }, { passive: true });
+        });
+
+        // Right Shift toggle (wie im Script)
+        document.addEventListener("keydown", e => {
+            if (e.code === "ShiftRight") {
+                const gui = document.getElementById("paradox-gui");
+                gui.style.display = gui.style.display === "none" ? "block" : "none";
+            }
+        });
+
+        console.log("PARADOX GUI LOADED - GUI ONLY");
+    </script>
 </body>
 </html>
